@@ -1,6 +1,6 @@
 import { Schema ,Prop, SchemaFactory} from "@nestjs/mongoose";
-
-@Schema()
+import { Collection, Document } from "mongoose";
+@Schema({timestamps:true})
 export class User extends Document{
     @Prop({required: true})
     name: string;
