@@ -10,6 +10,8 @@ export class UsersController {
     async signup(@Body() dto: CreateUserDto){
         const {password, ...rest}= await this.usersService.create(dto) as any;
         return {...rest , id: (rest as any)._id};
+        //Never return back the password.
     }
 
+    
 }

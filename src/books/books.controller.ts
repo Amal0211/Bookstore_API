@@ -1,17 +1,23 @@
-import { Controller } from '@nestjs/common';
+import { Controller, Request, UseGuards } from '@nestjs/common';
 import { BooksService } from './books.service';
 import { Post,Get, Body,Param,Patch, Delete } from '@nestjs/common';
 import { CreateBookDto } from './dto/create-book.dto';
 import { UpdateBootDto } from './dto/update-book.dto';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
+import { AuthGuard } from '@nestjs/passport';
+
+
+@ApiBearerAuth('access-token')
 @Controller('books')
 export class BooksController {
-    constructor(private readonly bookService: BooksService ){
+    constructor(private readonly bookService: BooksService ){}
 
-    }
-
+    @UseGuards(AuthGuard('jwt'))
     @Post()
-    create(@Body() dto: CreateBookDto)
+    create(@Request() req, @Body() dto: CreateBookDto)
     {
+        console.log('Authorization header:', req.headers.authorization);
+
         return this.bookService.create(dto);
     }
 
