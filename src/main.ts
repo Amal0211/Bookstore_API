@@ -13,7 +13,18 @@ async function bootstrap() {
   .setTitle('Bookstore API')
   .setDescription('Simple Bookstore API built with NEST JS')
   .setVersion('1.0')
-  .build();
+  .addBearerAuth(
+      {
+        type: 'http',
+        scheme: 'bearer',
+        bearerFormat: 'JWT',
+        name: 'Authorization',
+        in: 'header',
+        description: 'Enter JWT token without Bearer prefix',
+      },
+      'access-token', // name of security scheme
+    )
+    .build();
   const document = SwaggerModule.createDocument(app,config);
   SwaggerModule.setup('api',app,document);
 
